@@ -64,15 +64,17 @@ test("render mode stays above flat switches and protection tuning stays last", (
 });
 
 test("camera, driver and station controls share one flat right-side panel", () => {
-  assert.match(viewerSource, /const \[controlPanelOpen, setControlPanelOpen\]/u);
+  assert.match(viewerSource, /duelTarget = false/u);
   assert.match(
     viewerSource,
-    /const \[controlPanelOpen, setControlPanelOpen\] = useState\(true\)/u,
+    /const \[controlPanelOpen, setControlPanelOpen\] = useState\(!duelTarget\)/u,
   );
+  assert.match(viewerSource, /setControlPanelOpen\(!duelTarget\)/u);
   assert.match(viewerSource, /const \[controlTargetId, setControlTargetId\]/u);
   assert.match(viewerSource, /className="viewer-weapon-panel-launcher"/u);
-  assert.match(viewerSource, /aria-controls="viewer-weapon-panel"/u);
-  assert.match(viewerSource, /id="viewer-weapon-panel"/u);
+  assert.match(viewerSource, /const controlPanelId = useId\(\)/u);
+  assert.match(viewerSource, /aria-controls=\{controlPanelId\}/u);
+  assert.match(viewerSource, /id=\{controlPanelId\}/u);
   assert.match(viewerSource, /className="viewer-weapon-panel"/u);
   assert.match(
     viewerSource,
