@@ -11,7 +11,7 @@ import { getRuntimeViewerBackground, setRuntimeViewerBackground, subscribeRuntim
 import type { OperationInventorySlot } from "../lib/operation-view-control";
 
 import { ChevronRight, CircleAlert, CircleDot, Crosshair, RotateCcw } from "lucide-react";
-import { Fragment, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore, type CSSProperties, type ReactNode, type RefObject } from "react";
+import { Fragment, useCallback, useEffect, useId, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore, type CSSProperties, type ReactNode, type RefObject } from "react";
 import * as THREE from "three";
 import { acceleratedRaycast } from "three-mesh-bvh";
 import {
@@ -4947,7 +4947,8 @@ function RuntimeVehicleViewerScene({
     createRuntimeVehicleWeaponOperationStore,
   );
   const [guidanceActiveUntilMs, setGuidanceActiveUntilMs] = useState(0);
-  const [controlPanelOpen, setControlPanelOpen] = useState(true);
+  const controlPanelId = useId();
+  const [controlPanelOpen, setControlPanelOpen] = useState(!duelTarget);
   const [operationPanelExpanded, setOperationPanelExpanded] = useState(false);
   const [controlTargetId, setControlTargetId] = useState(
     CAMERA_CONTROL_TARGET_ID,
@@ -5004,7 +5005,7 @@ function RuntimeVehicleViewerScene({
     setGuidanceActiveUntilMs(0);
     crewOccupantDisplayEnabledRef.current = false;
     crewHitProxyDisplayEnabledRef.current = false;
-    setControlPanelOpen(true);
+    setControlPanelOpen(!duelTarget);
     setControlTargetId(CAMERA_CONTROL_TARGET_ID);
     driverViewpointMarkerEnabledRef.current = false;
     driverMaskEnabledRef.current = true;
@@ -5012,7 +5013,7 @@ function RuntimeVehicleViewerScene({
     setDriverMaskEnabled(true);
     setCrewOccupantDisplayEnabled(false);
     setCrewHitProxyDisplayEnabled(false);
-  }, [preview.visualVehicleId, vehicleWeaponOperationStore]);
+  }, [duelTarget, preview.visualVehicleId, vehicleWeaponOperationStore]);
   const driverViewActive = activeCrewViewStationId === DRIVER_VIEWPOINT_ID;
   const controlTargetStation = runtimeTurretStations.find(
     ({ id }) => id === controlTargetId,
@@ -10151,6 +10152,7 @@ function RuntimeVehicleViewerScene({
       if (protectionEnabledRef.current) cancelProtectionMap(true, false);
     };
     const onControlsEnd = () => {
+      if (!duelTarget) startReferenceSoldierAsset?.();
       if (infantryPreviewDistanceRef.current === null) {
         publishCameraNavigation();
       }
@@ -10544,6 +10546,7 @@ function RuntimeVehicleViewerScene({
         );
       };
       const applyInfantryDistancePreview = (distanceM: number) => {
+        startReferenceSoldierAsset?.();
         applySquadPerspective(distanceM, activeCameraViewRef.current);
       };
       const enterFreeCameraView = () => {
@@ -12143,7 +12146,6 @@ function RuntimeVehicleViewerScene({
         if (modeRef.current !== "exterior") {
           setViewerState({ kind: "ready", loaded: urls.length, total: urls.length });
         }
-        startReferenceSoldierAsset?.();
       })
       .catch((error: unknown) => {
         if (cancelled) return;
@@ -12244,6 +12246,7 @@ function RuntimeVehicleViewerScene({
     crewOccupantPlan,
     driverMaskAvailable,
     driverView,
+    duelTarget,
     hit,
     maxShotTraces,
     preview,
@@ -13522,7 +13525,7 @@ function RuntimeVehicleViewerScene({
         <button
           className="viewer-weapon-panel-launcher"
           type="button"
-          aria-controls="viewer-weapon-panel"
+          aria-controls={controlPanelId}
           aria-expanded="false"
           aria-label="打开视角与武器站控制"
           onClick={() => setControlPanelOpen(true)}
@@ -13539,7 +13542,7 @@ function RuntimeVehicleViewerScene({
       {!exteriorOnly && controlPanelOpen ? (
         <aside
           className="viewer-weapon-panel"
-          id="viewer-weapon-panel"
+          id={controlPanelId}
           aria-label="视角与武器站控制"
         >
           <div className="viewer-control-target-row">

@@ -60,7 +60,7 @@ export const CHINA_FACTION_VISUAL_ASSETS: Record<string, ChinaFactionVisualAsset
       chinaDisplayAssets.factions.ekeqie.background.path,
     foreground:
       "/china-assets/local-preview/official/factions/ekeqie-foreground-1e2d7a32e8b1.webp",
-    logo: chinaDisplayAssets.factions.ekeqie.logo.path,
+    logo: chinaDisplayAssets.factions.ekeqie.compactLogo.path,
     foregroundBaselineOffset: 0,
     foregroundScale: 1,
     x: 277,
@@ -73,7 +73,7 @@ export const CHINA_FACTION_VISUAL_ASSETS: Record<string, ChinaFactionVisualAsset
       chinaDisplayAssets.factions.agesi.background.path,
     foreground:
       "/china-assets/local-preview/official/factions/agesi-foreground-bcfba1e8d6a1.webp",
-    logo: chinaDisplayAssets.factions.agesi.logo.path,
+    logo: chinaDisplayAssets.factions.agesi.compactLogo.path,
     foregroundBaselineOffset: 0,
     foregroundScale: 1,
     x: 683,
@@ -86,7 +86,7 @@ export const CHINA_FACTION_VISUAL_ASSETS: Record<string, ChinaFactionVisualAsset
       chinaDisplayAssets.factions.shenzhou.background.path,
     foreground:
       "/china-assets/local-preview/official/factions/shenzhou-foreground-e9abb2b663a6.webp",
-    logo: chinaDisplayAssets.factions.shenzhou.logo.path,
+    logo: chinaDisplayAssets.factions.shenzhou.compactLogo.path,
     foregroundBaselineOffset: 0,
     foregroundScale: 1,
     x: 1076,
@@ -99,7 +99,7 @@ export const CHINA_FACTION_VISUAL_ASSETS: Record<string, ChinaFactionVisualAsset
       chinaDisplayAssets.factions["arctic-union"].background.path,
     foreground:
       "/china-assets/local-preview/official/factions/arctic-union-foreground-54374d3e0bc9.webp",
-    logo: chinaDisplayAssets.factions["arctic-union"].logo.path,
+    logo: chinaDisplayAssets.factions["arctic-union"].compactLogo.path,
     foregroundBaselineOffset: 0,
     foregroundScale: 1,
     x: 1508,
@@ -112,7 +112,7 @@ export const CHINA_FACTION_VISUAL_ASSETS: Record<string, ChinaFactionVisualAsset
       chinaDisplayAssets.factions.kaweier.background.path,
     foreground:
       "/china-assets/local-preview/official/factions/kaweier-foreground-9de382c0458b.webp",
-    logo: chinaDisplayAssets.factions.kaweier.logo.path,
+    logo: chinaDisplayAssets.factions.kaweier.compactLogo.path,
     foregroundBaselineOffset: 0,
     foregroundScale: 1,
     x: 1902,

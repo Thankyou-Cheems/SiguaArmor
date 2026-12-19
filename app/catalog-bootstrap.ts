@@ -1,7 +1,6 @@
 import {
   loadWikiFactionCatalog,
   loadWikiVehicleCommunityAliases,
-  loadWikiVehicleCatalog,
   loadWikiVehicleFactionPresentation,
   loadWikiVehiclePresentation,
 } from "../lib/wiki-source";
@@ -81,19 +80,19 @@ export async function loadInitialPublicCatalog(
   siteEdition: SiteEdition,
   href: string,
 ): Promise<PublicCatalogIndex> {
-  const [topology, factions] = await Promise.all([
-    loadCatalogBootstrapIndex(siteEdition),
-    loadWikiFactionCatalog(),
-  ]);
   const basePath = process.env.NODE_ENV === "development"
     ? siteEdition === "china" ? "/china" : ""
     : siteEdition === "china" ? "/sigua" : "/squad";
   const pathname = new URL(href).pathname.slice(basePath.length);
+  const [topology, factions, vehicleRoutes] = await Promise.all([
+    loadCatalogBootstrapIndex(siteEdition),
+    loadWikiFactionCatalog(),
+    pathname.startsWith("/vehicles/") ? loadCatalogBootstrapRoutes(siteEdition) : null,
+  ]);
   if (!/^\/(?:vehicles|factions)\//u.test(pathname)) {
     return buildCatalogSummaryFromWiki(factions, topology, siteEdition);
   }
-  const { routes } = await loadCatalogBootstrapRoutes(siteEdition);
-  const groupId = routeGroupId(href, basePath, topology.groups, routes);
+  const groupId = routeGroupId(href, basePath, topology.groups, vehicleRoutes?.routes ?? []);
   if (!groupId) return buildCatalogSummaryFromWiki(factions, topology, siteEdition);
   return loadPublicCatalogGroup(siteEdition, groupId);
 }
@@ -116,20 +115,4 @@ export async function loadPublicCatalog(
   );
 }
 
-export async function loadPublicRankerCatalog(
-  siteEdition: SiteEdition,
-): Promise<PublicCatalogIndex> {
-  const [topology, vehicles, factions, aliases] = await Promise.all([
-    loadFullCatalogTopology(siteEdition),
-    loadWikiVehicleCatalog(),
-    loadWikiFactionCatalog(),
-    loadWikiVehicleCommunityAliases(),
-  ]);
-  return buildCatalogIndexFromWiki(
-    vehicles,
-    factions,
-    topology,
-    siteEdition,
-    aliases,
-  );
-}
+export const loadPublicRankerCatalog = loadPublicCatalog;

@@ -5,6 +5,11 @@ export const SIGUA_WIKI_ORIGIN =
   "https://wiki.siguad.icu";
 
 const WIKI_PRESENTATION_QUERY = "?presentation=v6";
+export const factionCatalogPath = `/data/factions/catalog.json${WIKI_PRESENTATION_QUERY}`;
+export const communityAliasesPath = `/data/vehicles/community-aliases.json${WIKI_PRESENTATION_QUERY}`;
+export const vehiclePresentationPath = "/data/vehicles/presentation.json";
+export const factionPresentationPath = (id: string) =>
+  `/data/vehicles/faction-presentation/${id}.json${WIKI_PRESENTATION_QUERY}`;
 const WIKI_VEHICLE_MECHANICS_QUERY = "?mechanics=burning-radial-v3";
 const WIKI_VEHICLE_RUNTIME_QUERY = "?projection=vehicle-station-graph-v1";
 const WIKI_WEAPON_CATALOG_QUERY = "?mechanics=overheat-v1";
@@ -142,8 +147,11 @@ async function fetchJson<T = unknown>(
   const existing = requests.get(cacheKey);
   let request = existing && Date.now() < existing.expiresAt ? existing.request : undefined;
   if (!request) {
+    const publicCatalog = pathname === factionCatalogPath || pathname === communityAliasesPath ||
+      pathname === vehiclePresentationPath || pathname.startsWith("/data/vehicles/faction-presentation/");
     request = fetch(wikiUrl(pathname), {
-      credentials: "omit",
+      credentials: publicCatalog && typeof window !== "undefined" && window.location.origin !== SIGUA_WIKI_ORIGIN
+        ? "same-origin" : "omit",
     }).then(async (response) => {
       if (!response.ok) {
         throw new Error(`SiguaWiki ${pathname} returned HTTP ${response.status}`);
@@ -566,7 +574,7 @@ export async function loadWikiVehicleFactionPresentation(factionId: string) {
   if (!/^[a-z0-9-]+$/u.test(factionId)) {
     throw new Error(`Invalid vehicle presentation faction id: ${factionId}`);
   }
-  const pathname = `/data/vehicles/faction-presentation/${factionId}.json${WIKI_PRESENTATION_QUERY}`;
+  const pathname = factionPresentationPath(factionId);
   return loadWikiDataset(
     pathname,
     "sigua-vehicle-faction-presentation/v1",
@@ -624,7 +632,7 @@ export async function loadWikiVehicleCatalog() {
 
 export async function loadWikiVehiclePresentation() {
   return loadWikiDataset(
-    "/data/vehicles/presentation.json",
+    vehiclePresentationPath,
     "sigua-vehicle-presentation/v1",
     (value) => {
       const document = value as {
@@ -650,7 +658,7 @@ export async function loadWikiVehiclePresentation() {
 
 export async function loadWikiVehicleCommunityAliases() {
   return fetchJson(
-    `/data/vehicles/community-aliases.json${WIKI_PRESENTATION_QUERY}`,
+    communityAliasesPath,
     60_000,
     undefined,
     (value) => {
@@ -685,7 +693,7 @@ export async function loadWikiVehicleCommunityAliases() {
 
 export async function loadWikiFactionCatalog() {
   return loadWikiDataset(
-    `/data/factions/catalog.json${WIKI_PRESENTATION_QUERY}`,
+    factionCatalogPath,
     "sigua-faction-catalog/v1",
     (value) => {
       const catalog = value as {

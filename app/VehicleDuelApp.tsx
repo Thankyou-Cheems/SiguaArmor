@@ -477,6 +477,21 @@ function TargetViewer({
   onNavigationChange: (state: ViewerNavigationState) => void;
   onHitChange: (snapshot: RuntimeVehicleDuelHitSnapshot | null) => void;
 }) {
+  const viewportRef = useRef<HTMLDivElement>(null);
+  const [mountViewer, setMountViewer] = useState(targetSide === "A");
+  useEffect(() => {
+    const viewport = viewportRef.current;
+    if (!viewport || mountViewer) return;
+    if (typeof IntersectionObserver === "undefined") {
+      setMountViewer(true);
+      return;
+    }
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry?.isIntersecting) setMountViewer(true);
+    }, { rootMargin: "160px 0px" });
+    observer.observe(viewport);
+    return () => observer.disconnect();
+  }, [mountViewer]);
   const modes = [
     ["armor", "装甲"],
     ["interior", "内构"],
@@ -511,8 +526,8 @@ function TargetViewer({
         </nav>
         <strong>{targetSide} 方 · {bundle.option.displayName}</strong>
       </header>
-      <div className="vehicle-duel__viewer">
-        <RuntimeVehicleViewer
+      <div className="vehicle-duel__viewer" ref={viewportRef}>
+        {mountViewer ? <RuntimeVehicleViewer
           key={bundle.option.id}
           preview={bundle.preview}
           referenceData={bundle.referenceData}
@@ -531,7 +546,7 @@ function TargetViewer({
           displayOverrides={displayOverrides}
           shotTraceLimit={1}
           onDuelHitChange={onHitChange}
-        />
+        /> : <div className="vehicle-duel__viewer-loading">{bundle.option.displayName}</div>}
       </div>
     </section>
   );

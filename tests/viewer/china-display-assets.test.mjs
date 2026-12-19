@@ -3,6 +3,7 @@ import { createHash } from "node:crypto";
 import { readFile } from "node:fs/promises";
 import path from "node:path";
 import test from "node:test";
+import sharp from "sharp";
 import { fingerprintedDisplayPath } from "../../tools/build-china-display-assets.mjs";
 
 const root = path.resolve(import.meta.dirname, "..", "..");
@@ -30,5 +31,22 @@ test("China fingerprint copies preserve exact legacy bytes and matching digests"
     assert.equal(copy.length, asset.bytes);
     assert.equal(sha256(copy), asset.sha256);
     assert.equal(asset.path, fingerprintedDisplayPath(asset.legacyPath, source));
+  }
+});
+
+test("compact images retain the original aspect ratio and reduce transfer size", async () => {
+  const pairs = [
+    [manifest.base, manifest.compactBase],
+    [manifest.wordmark, manifest.compactWordmark],
+    ...Object.values(manifest.factions).map(({ logo, compactLogo }) => [logo, compactLogo]),
+  ];
+  for (const [original, compact] of pairs) {
+    const data = await readFile(path.join(root, "public", compact.path.slice(1)));
+    const source = await sharp(path.join(root, "public", original.path.slice(1))).metadata();
+    const resized = await sharp(data).metadata();
+    assert.equal(source.width * resized.height, source.height * resized.width);
+    assert.equal(source.hasAlpha, resized.hasAlpha);
+    assert.equal(sha256(data), compact.sha256);
+    assert.ok(data.length < original.bytes);
   }
 });

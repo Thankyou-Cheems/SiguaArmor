@@ -6,6 +6,7 @@ import { pathToFileURL } from "node:url";
 
 import { ARMOR_ORIGIN, LANDING_ORIGIN } from "../../lib/public-site-topology.mjs";
 import { packageDeployment } from "./package-deployment.mjs";
+import { warmAssets } from "./warm-assets.mjs";
 
 const ROOT = path.resolve(import.meta.dirname, "..", "..");
 const HELP = `Usage: npm run deploy [-- --host <SSH alias> --root <stack path> --wiki-ref <commit>]
@@ -98,6 +99,11 @@ export async function main(args) {
     if (options.action !== "status") {
       await writeFile(path.join(output, "deployment-result.json"), result + "\n", "utf8");
       await publicCheck();
+      if (options.action === "deploy") {
+        await warmAssets().catch(error => {
+          console.warn("Release is active. Asset warm-up needs review.", error.message);
+        });
+      }
     }
   } finally {
     // Only the two paths created by this invocation; release candidates remain on the host.
