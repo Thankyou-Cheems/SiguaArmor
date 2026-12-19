@@ -1,7 +1,53 @@
 /* Locale is independent of the edition and never remounts product state. */
-.site-language-switcher { display: inline-flex; position: relative; align-items: center; }
-.site-language-switcher select { min-height: 32px; max-width: 10rem; border: 1px solid currentColor; border-radius: 5px; padding: 4px 6px; color: inherit; background: #151c1b; font: inherit; cursor: pointer; }
-.site-language-switcher select:focus-visible { outline: 2px solid #f3bd5e; outline-offset: 3px; }
-.site-language-switcher__error { position: absolute; top: 100%; right: 0; z-index: 100; width: 16rem; padding: 8px; background: #251c19; color: #ffe3cb; }
+.site-language-switcher {
+  position: relative;
+  display: inline-flex;
+  min-width: 0;
+  align-items: center;
+  color: var(--text-muted);
+  font: 700 11px/1 var(--font-mono-ui);
+}
+
+.site-language-switcher > svg {
+  position: absolute;
+  left: 9px;
+  color: var(--brand);
+  pointer-events: none;
+}
+
+.site-language-switcher select {
+  min-width: 0;
+  min-height: 32px;
+  padding: 4px 6px 4px 29px;
+  border: 1px solid rgba(225, 200, 155, 0.42);
+  border-radius: 0;
+  background: rgba(8, 10, 9, 0.72);
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.site-language-switcher select:is(:hover, :focus-visible) {
+  border-color: var(--brand-strong);
+  color: var(--text);
+}
+
+.site-language-switcher option {
+  background: var(--surface);
+  color: var(--text);
+}
+
+.site-language-switcher__error {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  z-index: 100;
+  width: min(16rem, 85vw);
+  padding: 8px;
+  background: #251c19;
+  color: #ffe3cb;
+  line-height: 1.5;
+  white-space: normal;
+}
+
 html[lang="en"] .faction-selector__brand-title h1 { letter-spacing: 0.02em; }
-@media (max-width: 680px) { .homepage-utility-nav .site-language-switcher { grid-column: 1 / -1; } }
