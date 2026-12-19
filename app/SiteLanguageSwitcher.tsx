@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { Languages } from "lucide-react";
 import { SITE_LANGUAGES, type SiteLanguage } from "../lib/site-i18n";
 import { useSiteTranslation } from "./SiteLanguageProvider";
 
@@ -10,6 +11,7 @@ export function SiteLanguageSwitcher() {
   const [failed, setFailed] = useState(false);
   return (
     <span className="site-language-switcher">
+      <Languages size={15} aria-hidden="true" />
       <select aria-label={t("language")} value={language} onChange={(event) => {
         setFailed(false);
         void changeLanguage(event.target.value as SiteLanguage).catch(() => setFailed(true));

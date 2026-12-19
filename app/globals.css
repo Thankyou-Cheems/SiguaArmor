@@ -1009,7 +1009,7 @@ code {
   backdrop-filter: blur(12px);
 }
 
-.faction-selector__brand .brand-lockup span,
+.faction-selector__brand .brand-lockup > span,
 .faction-selector__brand .scope-lockup small,
 .faction-selector__brand .scope-lockup span {
   color: rgba(241, 239, 226, 0.72);
@@ -2122,7 +2122,7 @@ code {
   gap: 3px;
 }
 
-.brand-lockup span,
+.brand-lockup > span,
 .scope-lockup small,
 .hero-kicker,
 .detail-eyebrow {
@@ -2348,7 +2348,7 @@ code {
 }
 
 .clear-button,
-.no-results button {
+:is(.no-results, .catalog-data-state, .catalog-navigation-error, .global-vehicle-search__empty, .vehicle-viewer--error) button {
   display: inline-flex;
   min-height: 44px;
   align-items: center;
@@ -2361,8 +2361,8 @@ code {
   cursor: pointer;
 }
 
-.clear-button:hover,
-.no-results button:hover {
+.clear-button:is(:hover, :focus-visible),
+:is(.no-results, .catalog-data-state, .catalog-navigation-error, .global-vehicle-search__empty, .vehicle-viewer--error) button:is(:hover, :focus-visible) {
   border-color: var(--brand-strong);
   color: var(--brand);
 }
@@ -4833,6 +4833,13 @@ html[data-detail-transition="true"]::view-transition-group(vehicle-card-morph) {
   line-height: 1.55;
 }
 
+.vehicle-viewer--error > div {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+
 .vehicle-viewer--data-loading {
   position: relative;
   min-height: clamp(320px, 38vw, 470px);
@@ -5135,23 +5142,48 @@ html[data-detail-transition="true"]::view-transition-group(vehicle-card-morph) {
   gap: 4px;
 }
 
-.viewer-background-control {
-  display: flex;
+.viewer-background-control,
+.viewer-terrain-pose-control,
+.viewer-aircraft-collision-controls label {
+  display: grid;
+  grid-template-columns: 6.25em minmax(0, 1fr);
   align-items: center;
-  justify-content: space-between;
-  gap: .75rem;
-  padding: .5rem 0;
-  font-size: .75rem;
-  color: var(--text-muted);
+  gap: 6px 8px;
+  padding-left: 8px;
+  color: rgba(241, 239, 226, 0.72);
+  font: 700 11px/1.3 var(--font-readable-display);
+  letter-spacing: 0.03em;
 }
 
-.viewer-background-control select {
+:is(.viewer-background-control, .viewer-terrain-pose-control, .viewer-aircraft-collision-controls) select {
   min-width: 0;
-  color: inherit;
-  background: #19211e;
-  border: 1px solid #526157;
-  border-radius: .3rem;
-  padding: .3rem .5rem;
+  min-height: 34px;
+  padding: 5px 8px;
+  border: 1px solid rgba(225, 216, 194, 0.22);
+  border-radius: 0;
+  background: var(--surface-soft);
+  color: var(--text);
+  font: inherit;
+  cursor: pointer;
+}
+
+:is(.viewer-background-control, .viewer-terrain-pose-control, .viewer-aircraft-collision-controls) select:enabled:is(:hover, :focus-visible) {
+  border-color: var(--brand-strong);
+  color: var(--brand);
+  outline-offset: -2px;
+}
+
+.viewer-aircraft-collision-controls p,
+.viewer-physical-pose-row small {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 11px;
+  font-weight: 400;
+  line-height: 1.5;
+}
+
+.viewer-aircraft-collision-controls p {
+  padding: 6px 8px;
 }
 
 .viewer-flat-control-list > .viewer-spaced-armor-row {
@@ -5667,9 +5699,8 @@ html[data-detail-transition="true"]::view-transition-group(vehicle-card-morph) {
 }
 
 .viewer-physical-pose-row { flex-wrap: wrap; gap: 6px; }
-.viewer-terrain-pose-control { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; width: 100%; font-size: 12px; }
-.viewer-terrain-pose-control select { flex: 1; min-width: 110px; color: inherit; background: var(--panel-bg, #20252b); border: 1px solid #59616c; border-radius: 5px; padding: 4px; }
-.viewer-terrain-pose-control small { width: 100%; opacity: .75; }
+.viewer-terrain-pose-control { width: 100%; }
+.viewer-terrain-pose-control small { grid-column: 1 / -1; }
 
 .viewer-crew-occupant-row {
   position: relative;
@@ -5764,8 +5795,9 @@ html[data-detail-transition="true"]::view-transition-group(vehicle-card-morph) {
 }
 
 .viewer-physical-pose-row .viewer-physical-pose-switch[data-active="true"] {
-  border-color: rgba(117, 196, 255, 0.72);
-  background: rgba(51, 126, 173, 0.18);
+  border-color: var(--brand-strong);
+  background: rgba(231, 189, 104, 0.1);
+  color: var(--brand);
 }
 
 .viewer-relative-armor-row .viewer-relative-armor-switch[data-active="true"] {
@@ -11920,7 +11952,7 @@ html[data-detail-transition="true"]::view-transition-group(vehicle-card-morph) {
     min-height: 72px;
   }
 
-  .brand-lockup span,
+  .brand-lockup > span,
   .scope-lockup small,
   .scope-lockup span {
     display: none;
@@ -13241,6 +13273,7 @@ html[data-detail-transition="true"]::view-transition-group(vehicle-card-morph) {
 }
 
 .runtime-vehicle-viewer .viewer-protection-switch:disabled,
+.viewer-physical-pose-row :disabled,
 .runtime-vehicle-viewer .viewer-mode-tabs button:disabled {
   cursor: not-allowed;
   opacity: 0.42;
@@ -13713,11 +13746,6 @@ html[data-detail-transition="true"]::view-transition-group(vehicle-card-morph) {
     width: 276px;
   }
 
-  .site-shell[data-site-edition="international"] .faction-selector__ai-notice {
-    left: calc((100% - 296px) / 2);
-    width: min(430px, calc(100% - 336px));
-  }
-
   .site-shell[data-site-edition="international"] .faction-selector__intro {
     top: 150px;
     right: 314px;
@@ -13789,7 +13817,7 @@ html[data-detail-transition="true"]::view-transition-group(vehicle-card-morph) {
   }
 
   .site-shell[data-site-edition="international"] .faction-selector__ai-notice {
-    top: 146px;
+    top: 188px;
     right: 14px;
     left: 14px;
     width: auto;
@@ -13797,14 +13825,19 @@ html[data-detail-transition="true"]::view-transition-group(vehicle-card-morph) {
   }
 
   .site-shell[data-site-edition="international"] .faction-selector__preview-identity {
-    grid-template-columns: 35px auto minmax(0, 1fr);
-    gap: 9px;
-    padding: 8px 10px;
+    position: absolute;
+    inset: 14px calc(clamp(136px, 38vw, 156px) + 24px) auto clamp(66px, 18vw, 84px);
+    grid-template-columns: auto minmax(0, 1fr);
+    width: auto;
+    height: 42px;
+    gap: 0 6px;
+    padding: 2px 4px;
   }
 
   .site-shell[data-site-edition="international"] .faction-selector__preview-identity > img {
-    width: 33px;
-    height: 33px;
+    grid-row: span 2;
+    width: 22px;
+    height: 22px;
   }
 
   .site-shell[data-site-edition="international"] .faction-selector__preview-identity strong {
@@ -13814,14 +13847,11 @@ html[data-detail-transition="true"]::view-transition-group(vehicle-card-morph) {
   .site-shell[data-site-edition="international"]
     .faction-selector__preview-identity
     .faction-selector__faction-name {
-    grid-column: auto;
-    padding-top: 0;
-    padding-left: 8px;
-    border-top: 0;
-    border-left: 1px solid rgba(225, 200, 155, 0.14);
+    padding: 0;
+    border: 0;
     font-size: 10px;
     line-height: 1.35;
-    white-space: normal;
+    white-space: nowrap;
   }
 
   .site-shell[data-site-edition="international"] .faction-selector__intro {
@@ -15967,10 +15997,6 @@ html[data-detail-transition="true"]::view-transition-group(vehicle-card-morph) {
   backdrop-filter: blur(9px);
 }
 
-.brand-lockup span.daily-active-display {
-  display: inline-flex;
-}
-
 .daily-active-display > i {
   width: 6px;
   height: 6px;
@@ -18026,60 +18052,6 @@ html[data-detail-transition="true"]::view-transition-group(vehicle-card-morph) {
 .vehicle-duel--error strong { color: var(--status-pending); }
 .vehicle-duel--error p { max-width: 58ch; margin: 0; font-size: 11px; }
 
-.vehicle-duel-entry {
-  position: fixed;
-  z-index: 46;
-  top: 88px;
-  right: 14px;
-  display: inline-flex;
-  min-height: 34px;
-  align-items: center;
-  gap: 7px;
-  padding: 7px 11px;
-  border: 1px solid rgba(225, 200, 155, 0.32);
-  background: rgba(9, 13, 11, 0.9);
-  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.28);
-  color: var(--analysis-gold-muted);
-  font-family: var(--font-readable-display);
-  font-size: 9px;
-  font-weight: 700;
-  text-decoration: none;
-  backdrop-filter: blur(12px);
-}
-
-.vehicle-duel-entry:hover,
-.vehicle-duel-entry:focus-visible {
-  border-color: var(--analysis-gold);
-  color: var(--analysis-gold);
-}
-
-.vehicle-ranker-entry {
-  position: fixed;
-  z-index: 46;
-  top: 128px;
-  right: 14px;
-  display: inline-flex;
-  min-height: 34px;
-  align-items: center;
-  gap: 7px;
-  padding: 7px 11px;
-  border: 1px solid rgba(225, 200, 155, 0.32);
-  background: rgba(9, 13, 11, 0.9);
-  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.28);
-  color: var(--analysis-gold-muted);
-  font-family: var(--font-readable-display);
-  font-size: 9px;
-  font-weight: 700;
-  text-decoration: none;
-  backdrop-filter: blur(12px);
-}
-
-.vehicle-ranker-entry:hover,
-.vehicle-ranker-entry:focus-visible {
-  border-color: var(--analysis-gold);
-  color: var(--analysis-gold);
-}
-
 .vehicle-duel__heading {
   display: grid;
   max-width: 1580px;
@@ -18592,8 +18564,6 @@ html[data-detail-transition="true"]::view-transition-group(vehicle-card-morph) {
   .vehicle-duel__race-row > small { display: none; }
   .vehicle-duel__race > header b { white-space: normal; }
   .vehicle-duel__race > header small { display: none; }
-  .vehicle-duel-entry { top: auto; right: 10px; bottom: 58px; }
-  .vehicle-ranker-entry { top: auto; right: 10px; bottom: 98px; }
 }
 .weapon-dps-footer-note { justify-content: center; gap: 12px; margin-top: 22px; color: var(--text-dim); font-family: var(--font-mono-ui); font-size: 9px; }
 .weapon-dps-footer-note i { width: 3px; height: 3px; border-radius: 50%; background: var(--border-strong); }
@@ -18903,12 +18873,24 @@ html[data-detail-transition="true"]::view-transition-group(vehicle-card-morph) {
   gap: 8px;
 }
 
+.brand-lockup--iron-rice-hall {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.brand-lockup--iron-rice-hall > span {
+  max-width: 32vw;
+  line-height: 1.5;
+  letter-spacing: 0.05em;
+}
+
 .homepage-utility-nav {
+  --divider: 1px solid rgba(225, 200, 155, 0.18);
   display: inline-flex;
   width: fit-content;
   max-width: 100%;
   align-items: stretch;
-  overflow: hidden;
   border: 1px solid rgba(225, 200, 155, 0.28);
   border-radius: 2px;
   background:
@@ -18919,6 +18901,8 @@ html[data-detail-transition="true"]::view-transition-group(vehicle-card-morph) {
     inset 0 1px rgba(255, 255, 255, 0.025);
   pointer-events: auto;
   backdrop-filter: blur(12px) saturate(0.82);
+  font: 700 11px/1.2 var(--font-readable-display);
+  letter-spacing: 0.035em;
 }
 
 .homepage-utility-nav__edition,
@@ -18926,10 +18910,6 @@ html[data-detail-transition="true"]::view-transition-group(vehicle-card-morph) {
 .homepage-utility-nav .vehicle-ranker-entry,
 .homepage-utility-nav .daily-active-display--hero {
   position: static;
-  z-index: auto;
-  top: auto;
-  right: auto;
-  bottom: auto;
   display: inline-flex;
   min-height: 36px;
   align-items: center;
@@ -18941,36 +18921,41 @@ html[data-detail-transition="true"]::view-transition-group(vehicle-card-morph) {
   border-radius: 0;
   background: transparent;
   box-shadow: none;
-  color: rgba(241, 239, 226, 0.72);
-  font-family: var(--font-mono-ui);
-  font-size: 8px;
-  font-weight: 700;
-  letter-spacing: 0.035em;
-  line-height: 1;
+  color: rgba(241, 239, 226, 0.84);
+  font: inherit;
+  letter-spacing: inherit;
   text-decoration: none;
   white-space: nowrap;
   backdrop-filter: none;
 }
 
-.homepage-utility-nav > * + * {
-  border-left: 1px solid rgba(225, 200, 155, 0.14);
+.homepage-utility-nav .site-language-switcher {
+  font: inherit;
+  color: rgba(241, 239, 226, 0.84);
 }
 
-.homepage-utility-nav__edition > svg,
-.homepage-utility-nav .vehicle-duel-entry > svg,
-.homepage-utility-nav .vehicle-ranker-entry > svg {
+.homepage-utility-nav .site-language-switcher select {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  background: transparent;
+  text-align: center;
+}
+
+.homepage-utility-nav > :not(:first-child) {
+  border-left: var(--divider);
+}
+
+.homepage-utility-nav svg {
   flex: none;
   color: rgba(231, 189, 104, 0.82);
 }
 
-.homepage-utility-nav__edition:hover,
-.homepage-utility-nav__edition:focus-visible,
-.homepage-utility-nav .vehicle-duel-entry:hover,
-.homepage-utility-nav .vehicle-duel-entry:focus-visible,
-.homepage-utility-nav .vehicle-ranker-entry:hover,
-.homepage-utility-nav .vehicle-ranker-entry:focus-visible {
+.homepage-utility-nav > a:is(:hover, :focus-visible),
+.homepage-utility-nav .site-language-switcher select:is(:hover, :focus-visible) {
   background: rgba(225, 200, 155, 0.1);
   color: #fff3d1;
+  outline-offset: -2px;
 }
 
 .homepage-utility-nav .daily-active-display--hero {
@@ -18984,52 +18969,133 @@ html[data-detail-transition="true"]::view-transition-group(vehicle-card-morph) {
 
 .homepage-utility-nav .daily-active-display--hero > strong {
   color: #d9efdc;
-  font-size: 9px;
+  font: 700 11px/1 var(--font-mono-ui);
 }
 
-@media (max-width: 680px) {
-  .faction-selector__brand {
-    min-height: 184px;
-  }
-
+@media (max-width: 1599px) {
   .homepage-utility-nav {
     display: grid;
-    width: min(240px, calc(100vw - 176px));
+    width: clamp(300px, 31vw, 370px);
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .homepage-utility-nav > * + * {
+  .homepage-utility-nav .homepage-utility-nav__edition,
+  .homepage-utility-nav .vehicle-duel-entry,
+  .homepage-utility-nav .vehicle-ranker-entry {
+    padding: 2px 4px;
+    gap: 4px;
+    white-space: normal;
+    text-align: center;
+  }
+
+  html[lang="en"] .homepage-utility-nav {
+    font-size: 10px;
+    line-height: 1.1;
+  }
+
+  .homepage-utility-nav .vehicle-duel-entry,
+  .homepage-utility-nav .vehicle-ranker-entry {
+    border-top: var(--divider);
+  }
+
+  .homepage-utility-nav .vehicle-duel-entry {
     border-left: 0;
   }
 
-  .homepage-utility-nav > :nth-child(even) {
-    border-left: 1px solid rgba(225, 200, 155, 0.14);
-  }
-
-  .homepage-utility-nav > :nth-child(n + 3) {
-    border-top: 1px solid rgba(225, 200, 155, 0.14);
-  }
-
-  .homepage-utility-nav__edition,
-  .homepage-utility-nav .vehicle-duel-entry,
-  .homepage-utility-nav .vehicle-ranker-entry,
   .homepage-utility-nav .daily-active-display--hero {
-    min-width: 0;
-    min-height: 30px;
-    padding: 5px 6px;
-    font-size: 7px;
+    display: grid;
+    grid-template-columns: auto auto;
+    grid-column: 3;
+    grid-row: 1 / 3;
+    align-content: center;
+    justify-items: center;
+    gap: 5px;
+  }
+
+  .homepage-utility-nav .daily-active-display--hero > strong {
+    grid-column: 1 / -1;
   }
 
   .homepage-utility-nav .daily-active-display--hero > span {
-    display: inline;
+    display: block;
+    grid-column: 2;
+    font-size: 10px;
+  }
+}
+
+@media (min-width: 681px) {
+  .site-shell[data-site-edition="china"] .faction-dock .site-language-switcher select {
+    min-height: 40px;
   }
 
-  .faction-selector__brand-title h1 {
-    top: 138px;
+  .faction-selector__brand-copy {
+    flex: none;
+    width: fit-content;
   }
 
   .site-shell[data-site-edition="international"] .faction-selector__ai-notice {
-    top: 178px;
+    position: static;
+    flex: 1;
+    max-width: 470px;
+    margin-top: clamp(60px, 5vw, 84px);
+    transform: none;
+  }
+
+  .faction-selector__brand > .global-vehicle-search {
+    width: clamp(200px, 29vw, 420px);
+  }
+
+  .site-shell[data-site-edition="china"] .faction-selector__intro {
+    top: 20px;
+  }
+
+  .faction-selector__brand-title h1,
+  .faction-selector__intro h1 {
+    font-size: min(3.2vw, 54px);
+  }
+
+  .brand-lockup--iron-rice-hall .brand-wordmark {
+    max-width: 27vw;
+  }
+}
+
+@media (min-width: 681px) and (max-width: 940px) {
+  .site-shell[data-site-edition="international"] .faction-selector__ai-notice {
+    position: absolute;
+    inset: 100% 310px auto var(--faction-selector-edge);
+    width: auto;
+    margin: 0;
+  }
+}
+
+@media (max-width: 680px) {
+  .faction-selector__brand-title,
+  .faction-selector__brand-identity--hero {
+    grid-template-rows: 44px auto;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: center;
+  }
+
+  .homepage-utility-nav {
+    width: calc(100vw - 28px);
+    max-width: none;
+  }
+
+  .homepage-utility-nav .daily-active-display--hero {
+    padding-inline: 6px;
+  }
+
+  .site-shell[data-site-edition="china"] .data-accuracy-notice {
+    top: 200px;
+  }
+
+  .site-shell[data-site-edition="china"] .faction-selector__intro,
+  .faction-selector__brand-title h1 {
+    top: 144px;
+  }
+
+  html[lang="en"] .faction-selector__intro h1 {
+    font-size: min(7vw, 30px);
   }
 }
 
@@ -19076,10 +19142,6 @@ html[data-detail-transition="true"]::view-transition-group(vehicle-card-morph) {
   font-variant-numeric: tabular-nums;
 }
 .runtime-world-impact-status:empty { display: none; }
-.viewer-aircraft-collision-controls { display: grid; gap: .5rem; padding: .6rem 0; }
-.viewer-aircraft-collision-controls label { display: flex; justify-content: space-between; align-items: center; gap: .75rem; }
-.viewer-aircraft-collision-controls select { color: inherit; background: #19211e; border: 1px solid #526157; border-radius: .3rem; padding: .3rem .5rem; }
-.viewer-aircraft-collision-controls p { margin: 0; color: #adb7ae; font-size: .75rem; line-height: 1.5; }
 
 /* Request failures leave the working catalog and its navigation available. */
 .catalog-navigation-error {
