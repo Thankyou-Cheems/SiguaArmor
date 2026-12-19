@@ -19,6 +19,13 @@ export function SiteDisplayFontLoader() {
   useEffect(() => {
     const idleWindow = window as IdleWindow;
     const root = document.documentElement;
+    const connection = (navigator as Navigator & {
+      connection?: { saveData?: boolean; effectiveType?: string };
+    }).connection;
+    if (connection?.saveData || ["slow-2g", "2g"].includes(connection?.effectiveType ?? "")) {
+      root.dataset.displayFontState = "fallback";
+      return;
+    }
     let timeoutHandle: number | undefined;
     let idleHandle: number | undefined;
     let disposed = false;
@@ -32,6 +39,7 @@ export function SiteDisplayFontLoader() {
       const link = document.createElement("link");
       link.id = LINK_ID;
       link.rel = "stylesheet";
+      link.fetchPriority = "low";
       link.href = SITE_DISPLAY_FONT_STYLESHEET;
       link.referrerPolicy = "no-referrer";
       link.addEventListener("load", () => {

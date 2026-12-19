@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import type { CSSProperties } from "react";
 import { ARMOR_ORIGIN } from "../lib/public-site-topology.mjs";
+import { wikiAssetUrl } from "../lib/wiki-source";
 import { VEHICLE_MODEL_CATEGORY_CSS_VARIABLES } from "../lib/vehicle-model-category-palette";
 import "./globals.css";
 import "./site-language.css";
@@ -10,6 +11,7 @@ import { SiteDisplayFontLoader } from "./SiteDisplayFontLoader";
 
 export const metadata: Metadata = {
   metadataBase: new URL(ARMOR_ORIGIN),
+  icons: { icon: wikiAssetUrl("/assets/brand/siguad-wiki-logo.svg") },
   title: {
     default: "丝瓜：铁皮大饭堂",
     template: "%s｜丝瓜：铁皮大饭堂",

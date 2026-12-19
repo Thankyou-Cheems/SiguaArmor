@@ -2257,6 +2257,7 @@ function SiteFooterSponsorModal({
 
 function SiteFooterHelp({
   helpOpen,
+  noticeLines,
   docked,
   helpButtonRef,
   helpId,
@@ -2265,6 +2266,7 @@ function SiteFooterHelp({
   onOpenContentAdmin,
 }: {
   helpOpen: boolean;
+  noticeLines: readonly string[];
   docked: boolean;
   helpButtonRef: { current: HTMLButtonElement | null };
   helpId: string;
@@ -2300,6 +2302,12 @@ function SiteFooterHelp({
           <li>{t("helpShot")}</li>
         </ol>
         <p>{t("referenceNotice")}</p>
+        {noticeLines.length > 0 ? (
+          <details className="site-footer__notice">
+            <summary>{t("accuracyNotice")}</summary>
+            {noticeLines.map((line) => <p key={line}>{line}</p>)}
+          </details>
+        ) : null}
         <button
           className="site-footer__help-admin"
           type="button"
@@ -4245,6 +4253,9 @@ function CatalogAppReady({
   return (
     <div
       className="site-shell"
+      onFocusCapture={(event) => {
+        if (event.target.closest(".global-vehicle-search")) setDataAccuracyNoticeOpen(false);
+      }}
       data-site-edition={siteEdition}
       data-faction-selected={hasGroupSelection}
       data-faction-morphing={morphFactionId !== null}
@@ -4267,7 +4278,7 @@ function CatalogAppReady({
           }}>{t("common:dismiss")}</button>
         </aside>
       ) : null}
-      {dataAccuracyNoticeOpen ? (
+      {dataAccuracyNoticeOpen && !hasGroupSelection && !helpOpen && !globalQuery && !contentAdminOpen ? (
         <aside className="data-accuracy-notice" role="note" aria-label={t("accuracyNotice")}>
           <CircleAlert size={16} aria-hidden="true" />
           <div>
@@ -4314,7 +4325,11 @@ function CatalogAppReady({
                 {/* eslint-disable-next-line @next/next/no-img-element -- exact untransformed pixels keep the alpha overlays registered to the official image */}
                 <img
                   className="faction-selector__base"
-                  src={chinaDisplayAssets.base.path}
+                  src={hasGroupSelection && !morphFactionId ? undefined : chinaDisplayAssets.base.path}
+                  srcSet={hasGroupSelection && !morphFactionId ? undefined :
+                    `${chinaDisplayAssets.compactBase.path} 1280w, ${chinaDisplayAssets.base.path} 2560w`}
+                  sizes="100vw"
+                  fetchPriority="high"
                   alt=""
                 />
               </div>
@@ -4394,7 +4409,7 @@ function CatalogAppReady({
                   {/* eslint-disable-next-line @next/next/no-img-element -- local CDN-ready brand asset preserves the complete official wordmark */}
                   <img
                     className="brand-wordmark"
-                    src={chinaDisplayAssets.wordmark.path}
+                    src={chinaDisplayAssets.compactWordmark.path}
                     alt="铁皮饭堂"
                   />
                   <HomepageUtilityNav
@@ -4480,7 +4495,7 @@ function CatalogAppReady({
                     {/* eslint-disable-next-line @next/next/no-img-element -- local CDN-ready brand asset preserves the complete official wordmark */}
                     <img
                       className="faction-dock__wordmark"
-                      src={chinaDisplayAssets.wordmark.path}
+                      src={chinaDisplayAssets.compactWordmark.path}
                       alt="铁皮饭堂"
                     />
                   </button>
@@ -4935,10 +4950,14 @@ function CatalogAppReady({
       />
       <SiteFooterHelp
         helpOpen={helpOpen}
+        noticeLines={dataAccuracyNoticeLines}
         docked={selectedCard !== null}
         helpButtonRef={helpButtonRef}
         helpId="vehicle-crew-help"
-        onToggle={() => setHelpOpen((open) => !open)}
+        onToggle={() => {
+          setDataAccuracyNoticeOpen(false);
+          setHelpOpen((open) => !open);
+        }}
         onClose={() => {
           setHelpOpen(false);
           helpButtonRef.current?.focus();

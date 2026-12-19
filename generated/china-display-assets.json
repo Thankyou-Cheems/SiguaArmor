@@ -11,6 +11,18 @@
     "bytes": 264872,
     "sha256": "4fee43d3f65930d56cd12203b65b0e80585ca45b17cb5646f642def45ef232ba"
   },
+  "compactBase": {
+    "path": "/china-assets/local-preview/official/faction-impression-w1280-84752112c91fd5bc.webp",
+    "legacyPath": "/china-assets/local-preview/official/faction-impression.jpg",
+    "bytes": 148522,
+    "sha256": "84752112c91fd5bc5b23f2064b4e2735dd9cb79dc5b9fe69679c7d6939594711"
+  },
+  "compactWordmark": {
+    "path": "/china-assets/local-preview/official/brand/iron-rice-hall-wordmark-w446-b02e73d6729e4a08.webp",
+    "legacyPath": "/china-assets/local-preview/official/brand/iron-rice-hall-wordmark.png",
+    "bytes": 29994,
+    "sha256": "b02e73d6729e4a084a66fa0bf6d07a426c5a79782fdfe8b69e359ba99793b1dc"
+  },
   "factions": {
     "ekeqie": {
       "background": {
@@ -24,6 +36,12 @@
         "legacyPath": "/china-assets/local-preview/official/factions/ekeqie-logo.webp",
         "bytes": 80506,
         "sha256": "1df91296b200b5ee5f003aca48998099b3e46f295e6b7a250b66603e2a312926"
+      },
+      "compactLogo": {
+        "path": "/china-assets/local-preview/official/factions/ekeqie-logo-w144-ba9623679811af57.webp",
+        "legacyPath": "/china-assets/local-preview/official/factions/ekeqie-logo.webp",
+        "bytes": 3044,
+        "sha256": "ba9623679811af57a8399b1f6e840825310f0c5815182b01163a4bd9816d2abf"
       }
     },
     "agesi": {
@@ -38,6 +56,12 @@
         "legacyPath": "/china-assets/local-preview/official/factions/agesi-logo.webp",
         "bytes": 82408,
         "sha256": "6ce1a9e72ffaf7a723f94e1a81d5fd2f2ac326bf109d2bac872f40a510d3b4a5"
+      },
+      "compactLogo": {
+        "path": "/china-assets/local-preview/official/factions/agesi-logo-w144-c65884bf5de323a2.webp",
+        "legacyPath": "/china-assets/local-preview/official/factions/agesi-logo.webp",
+        "bytes": 2640,
+        "sha256": "c65884bf5de323a2046030f9aa5fac9ca0a789d7ecab4478f5582f9fb793a82c"
       }
     },
     "shenzhou": {
@@ -52,6 +76,12 @@
         "legacyPath": "/china-assets/local-preview/official/factions/shenzhou-logo.webp",
         "bytes": 78684,
         "sha256": "18705ebf4076f33b6b2673851479992d121c338fc1eadfbef43ada74f474b490"
+      },
+      "compactLogo": {
+        "path": "/china-assets/local-preview/official/factions/shenzhou-logo-w144-ae70d5413dd5ab53.webp",
+        "legacyPath": "/china-assets/local-preview/official/factions/shenzhou-logo.webp",
+        "bytes": 2194,
+        "sha256": "ae70d5413dd5ab53aabb4bcc93959d9b3e2d2fda394e0fe38389bbfd787e1ece"
       }
     },
     "arctic-union": {
@@ -66,6 +96,12 @@
         "legacyPath": "/china-assets/local-preview/official/factions/arctic-union-logo.webp",
         "bytes": 64000,
         "sha256": "3670263fa384e090fa62bff3c9a3452ffc4d5cdc816e3e6063b3d0cf76297e00"
+      },
+      "compactLogo": {
+        "path": "/china-assets/local-preview/official/factions/arctic-union-logo-w144-00050999fc65482c.webp",
+        "legacyPath": "/china-assets/local-preview/official/factions/arctic-union-logo.webp",
+        "bytes": 2472,
+        "sha256": "00050999fc65482c117e4713ebd9ddbf130dae0c9411cea32e4bca2df163587a"
       }
     },
     "kaweier": {
@@ -80,6 +116,12 @@
         "legacyPath": "/china-assets/local-preview/official/factions/kaweier-logo.webp",
         "bytes": 77754,
         "sha256": "3beaa3e37a43a97e4c89c52a11eb65806e167a85cc07903d5bc0f9aa062a1c9e"
+      },
+      "compactLogo": {
+        "path": "/china-assets/local-preview/official/factions/kaweier-logo-w144-53527804dc414b9c.webp",
+        "legacyPath": "/china-assets/local-preview/official/factions/kaweier-logo.webp",
+        "bytes": 2364,
+        "sha256": "53527804dc414b9cc0942119f15bca6e11c70fda15b93b639f89fa44a43cc682"
       }
     }
   }
